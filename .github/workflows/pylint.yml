@@ -30,7 +30,7 @@ jobs:
     # Lint and save result to step output
     - name: Analysing the code with pylint
       run: |
-        score=(pylint --fail-under 9.0 . | sed -n 's/^Your code has been rated at \([-0-9.]*\)\/.*/\1/p')
+        score=$(pylint --fail-under 9.0 . | sed -n 's/^Your code has been rated at \([-0-9.]*\)\/.*/\1/p')
         echo "score=$score" >> $GITHUB_OUTPUT
 
     # Update Gist data for badge in README.md
