@@ -5,35 +5,34 @@
 [project]
     dynamic = ["version"]
 
-    name = "lib-name"
-    description = "lib-desc"
+    name = "tqdm-styles"
+    description = "Some progress bar presets (styles) for TQDM"
     readme = "README.md"
-    keywords = ["lib-kw"]
-    license = "" # Your license name
+    keywords = ["tqdmstyles", "styles-tqdm", "stylestqdm"]
+    license = "MIT"
     license-files = ["LICENSE"]
     authors = [
-        { name = "Example", email = "mail@example.com" },
-        # You need to use your data
+        { name = "IgorNk500", email = "igornk500@outlook.com" },
     ]
     requires-python = ">=3.10.0"
     classifiers = [
         "Programming Language :: Python :: 3",
         "Development Status :: 1 - Planning",
-        "Natural Language :: English"
-        # ...
+        "Environment :: Console",
+        "Intended Audience :: Developers"
     ]
 
     dependencies = [
-    #   "..."
+        "tqdm"
     ]
 
 [project.urls]
-    Homepage = "..."
-#   Documentation = ""
-    Repository = "..."
-    Issues = "..."
-    Changelog = "..."
+    Homepage = "https://github.com/IgorNk500/tqdm-styles"
+    Documentation = "https://github.com/IgorNk500/tqdm-styles/wiki"
+    Repository = "https://github.com/IgorNk500/tqdm-styles"
+    Issues = "https://github.com/IgorNk500/tqdm-styles/issues"
+    Changelog = "https://github.com/IgorNk500/tqdm-styles/blob/main/CHANGELOG.md"
 
 
 [tool.setuptools.dynamic]
-    version = {attr = "mymodule.__version__"}
+    version = {attr = "tqdm_styles.__version__"}

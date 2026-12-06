@@ -2,15 +2,15 @@ root = true
 
 [*]
     charset = utf-8
-    indent_style = tab
-    indent_size = 1
+    indent_style = space
+    indent_size = 4
     trim_trailing_whitespace = true
     end_of_line = lf
     insert_final_newline = true
 
-[*.{py,pyx,pxd,pyi,cpp,h,hpp}]
-    indent_style = space
-    indent_size = 4
+#[*.{py,pyx,pxd,pyi,cpp,h,hpp}]
+#    indent_style = space
+#    indent_size = 4
 
 [*.{txt,gitignore}]
     trim_trailing_whitespace = false
@@ -20,6 +20,6 @@ root = true
     insert_final_newline = false
 
 [.{gitmodules,editorconfig}]
-    indent_style = space
-    indent_size = 4
+#    indent_style = space
+#    indent_size = 4
     trim_trailing_whitespace = false
