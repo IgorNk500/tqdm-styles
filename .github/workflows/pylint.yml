@@ -38,6 +38,7 @@ jobs:
     # Update Gist data for badge in README.md
     # GitHub Gist ID: 8968adb8b6d3e6f1759c69835be871b5
     - name: Updating GitHub Gist data for badge README.md
+      if: matrix.python-version == '3.15'
       uses: schneegans/dynamic-badges-action@v1.9.0
       with:
         auth: ${{ secrets.GIST_SECRET }}
