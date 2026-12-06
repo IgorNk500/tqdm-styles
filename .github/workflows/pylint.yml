@@ -26,7 +26,23 @@ jobs:
         pip install pylint
         if [ -f dev_requirements.txt ]; then pip install -r dev_requirements.txt; fi
         if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+    # Lint and save result to step output
     - name: Analysing the code with pylint
       run: |
-        pylint --fail-under 9.0 .
-        
+        score=(pylint --fail-under 9.0 . | sed -n 's/^Your code has been rated at \([-0-9.]*\)\/.*/\1/p')
+        echo "score=$score" >> $GITHUB_OUTPUT
+
+    # Update Gist data for badge in README.md
+    # GitHub Gist ID: 8968adb8b6d3e6f1759c69835be871b5
+    - name: Updating GitHub Gist data for badge README.md
+      uses: schneegans/dynamic-badges-action@v1.9.0
+      with:
+        auth: ${{ secrets.GIST_SECRET }}
+        gistID: 8968adb8b6d3e6f1759c69835be871b5
+        filename: pylint.json
+        label: PyLint
+        message: ${{ steps.pylint.outputs.score }}/10
+        valColorRange: ${{ steps.pylint.outputs.score }}
+        minColorRange: 5
+        maxColorRange: 10
