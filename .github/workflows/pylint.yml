@@ -29,6 +29,7 @@ jobs:
 
     # Lint and save result to step output
     - name: Analysing the code with pylint
+      id: pylint
       run: |
         score=$(pylint --fail-under 9.0 . | sed -n 's/^Your code has been rated at \([-0-9.]*\)\/.*/\1/p')
         echo "Score: $score"
@@ -43,7 +44,7 @@ jobs:
         gistID: 8968adb8b6d3e6f1759c69835be871b5
         filename: pylint.json
         label: PyLint
-        message: ${{ steps.lint.outputs.score }}/10
-        valColorRange: ${{ steps.lint.outputs.score }}
+        message: ${{ steps.pylint.outputs.score }}/10
+        valColorRange: ${{ steps.pylint.outputs.score }}
         minColorRange: 5
         maxColorRange: 10
