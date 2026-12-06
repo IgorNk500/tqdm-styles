@@ -6,7 +6,7 @@ from .styles import STYLES
 
 # Version definition
 # Used as dynamic version in pyproject.toml (see pyproject.toml in repository)
-__version__ = "1.0"
+__version__ = "1.0.2"
 
 
 def tqdm(*args, style: str = "default", **kwargs):
