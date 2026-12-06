@@ -1,9 +1,3 @@
-> [!NOTE]
-> See [wiki](https://github.com/IgorNk500/pylib-template-secure/wiki) for more info
-> or [original wiki](https://github.com/IgorNk500/pylib-template/wiki).
->
-> **Remove this text in your project**
-
 <div align="center">
 	Project logo
 	<!--
