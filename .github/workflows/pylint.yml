@@ -44,6 +44,6 @@ jobs:
         filename: pylint.json
         label: PyLint
         message: ${{ steps.lint.outputs.score }}/10
-        valColorRange: ${{ steps.pylint.outputs.score }}
+        valColorRange: ${{ steps.lint.outputs.score }}
         minColorRange: 5
         maxColorRange: 10
