@@ -1,0 +1,11 @@
+# Additional develop requirements
+# Install requirements.txt firstly
+
+# Linting
+pylint
+
+# Testing
+pytest
+
+# Project building
+build
