@@ -1,7 +1,7 @@
 <div align="center">
-	<img src="https://raw.githubusercontent.com/tqdm/tqdm/refs/heads/master/images/logo.gif" alt="TQDM logo">
-	<br/>
-	<br/>
+    <img src="https://raw.githubusercontent.com/tqdm/tqdm/refs/heads/master/images/logo.gif" alt="TQDM logo">
+    <br/>
+    <br/>
     <a href="https://github.com/IgorNk500/tqdm-styles/actions/workflows/release_build.yml"><img src="https://github.com/IgorNk500/tqdm-styles/actions/workflows/release_build.yml/badge.svg" alt="Package build"></a>
     <a href="https://github.com/IgorNk500/tqdm-styles/actions/workflows/pylint.yml"><img src="https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/IgorNk500/8968adb8b6d3e6f1759c69835be871b5/raw/pylint.json" alt="PyLint lint"></a>
     <br/>
