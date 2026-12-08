@@ -5,8 +5,8 @@
     <a href="https://github.com/IgorNk500/tqdm-styles/actions/workflows/release_build.yml"><img src="https://github.com/IgorNk500/tqdm-styles/actions/workflows/release_build.yml/badge.svg" alt="Package build"></a>
     <a href="https://github.com/IgorNk500/tqdm-styles/actions/workflows/pylint.yml"><img src="https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/IgorNk500/8968adb8b6d3e6f1759c69835be871b5/raw/pylint.json" alt="PyLint lint"></a>
     <br/>
-    <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/pypi/pyversions/tqdm-styles" alt="Supported python versions"></a>
-    <a href="https://github.com/IgorNk500/tqdm-styles"><img src="https://img.shields.io/badge/github-repo-blue?logo=github" alt="Github repository"></a>
+    <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/pypi/pyversions/tqdm-styles" alt="Supported Python versions"></a>
+    <a href="https://github.com/IgorNk500/tqdm-styles"><img src="https://img.shields.io/badge/github-repo-blue?logo=github" alt="GitHub repository"></a>
 </div>
 
 ***
