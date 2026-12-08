@@ -15,3 +15,10 @@ def tqdm(*args, style: str = "default", **kwargs):
                 Set `default` for use normal tqdm (`tqdm.tqdm`)
     :returns TQDM iterable object"""
     return STYLES[style](*args, **kwargs)
+
+def trange(*args, style: str = "default", **kwargs):
+    """See `__init__.pyi` for more info
+        :arg style: TQDM style (default, neon, modern, retro, compact, minimalistic).
+                    Set `default` for use normal tqdm (`tqdm.tqdm`)
+        :returns TQDM iterable object"""
+    return STYLES[style](range(*args), **kwargs)
