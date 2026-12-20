@@ -73,7 +73,7 @@ bar_format="{desc} {percentage:3.0f}% |{bar}|",
     )
 
 
-# Styles dict
+# Styles dictionary
 STYLES = {
     "default"      : tqdm,
     "neon"         : tqdm_neon,
