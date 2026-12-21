@@ -1,10 +1,10 @@
 """TQDM Bar styles
 Taken from TQDM community"""
-from tqdm import tqdm
+from tqdm import tqdm as _tqdm
 __all__ = ["STYLES", "tqdm_neon", "tqdm_modern", "tqdm_retro", "tqdm_compact", "tqdm_minimalistic"]
 
 def tqdm_neon(iterable, desc: str ="Task", colour: str | None = None,
-              gui: bool = False, **kwargs):
+              gui: bool = False, tqdm=_tqdm, **kwargs):
     """Neon style"""
     return tqdm(
         iterable,
@@ -19,7 +19,7 @@ bar_format="{desc}: "
     )
 
 def tqdm_modern(iterable, desc: str ="Task", colour: str | None = None,
-                gui: bool = False, **kwargs):
+                gui: bool = False, tqdm=_tqdm, **kwargs):
     """Modern style"""
     return tqdm(
         iterable,
@@ -33,7 +33,7 @@ bar_format="{desc}: "
     )
 
 def tqdm_retro(iterable, desc: str ="Task", colour: str | None = None,
-               gui: bool = False, **kwargs):
+               gui: bool = False, tqdm=_tqdm, **kwargs):
     """Retro style"""
     return tqdm(
         iterable,
@@ -47,7 +47,7 @@ bar_format="{desc} [{bar}] ({percentage:3.0f}%)",
     )
 
 def tqdm_compact(iterable, desc: str ="Task", colour: str | None = None,
-                 gui: bool = False, **kwargs):
+                 gui: bool = False, tqdm=_tqdm, **kwargs):
     """Compact (without bar) style"""
     return tqdm(
         iterable,
@@ -60,7 +60,7 @@ bar_format="{desc}: "
     )
 
 def tqdm_minimalistic(iterable, desc: str ="Task", colour: str | None = None,
-                      gui: bool = False, **kwargs):
+                      gui: bool = False, tqdm=_tqdm, **kwargs):
     """Minimalistic (dot) style"""
     return tqdm(
         iterable,
@@ -75,7 +75,7 @@ bar_format="{desc} {percentage:3.0f}% |{bar}|",
 
 # Styles dictionary
 STYLES = {
-    "default"      : tqdm,
+    "default"      : _tqdm,
     "neon"         : tqdm_neon,
     "modern"       : tqdm_modern,
     "retro"        : tqdm_retro,
