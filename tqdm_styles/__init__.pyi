@@ -27,8 +27,8 @@ from tqdm import tqdm as _tqdm
 from .styles import tqdm_neon, tqdm_modern, tqdm_retro, tqdm_compact, tqdm_minimalistic
 from .styles import STYLES
 
-__author__ = "IgorNk500"
 __version__ = version("tqdm-styles")
+__author__  = "IgorNk500"
 
 __all__ = ["STYLES",
            "tqdm_neon",
@@ -36,7 +36,8 @@ __all__ = ["STYLES",
            "tqdm_retro",
            "tqdm_compact",
            "tqdm_minimalistic",
-           "tqdm"
+           "tqdm",
+           "trange"
           ]
 
 _T = TypeVar("_T")
