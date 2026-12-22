@@ -207,7 +207,7 @@ def trange(
     style: str = "default",
 ) -> _tqdm[int]:
     """Shortcut for tqdm(range(*args), **kwargs).
-    :returns : TQDM iterable object (`tqdm.tqdm`)"""
+    :returns : TQDM iterable object (`tqdm.notebook.tqdm`)"""
     ...
 
 @overload
@@ -241,6 +241,6 @@ def trange(
     style: str = "default",
 ) -> _tqdm[int]:
     """Shortcut for tqdm(range(*args), **kwargs).
-    :returns : TQDM iterable object (`tqdm.tqdm`)
+    :returns : TQDM iterable object (`tqdm.notebook.tqdm`)
     """
     ...
