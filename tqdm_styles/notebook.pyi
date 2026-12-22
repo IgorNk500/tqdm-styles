@@ -50,7 +50,7 @@ def tqdm(iterable: Iterable[_T],
 
     Styles
     ----------
-    **Neon**         -    `neon`         -   Neon style\n
+    **Neon**         -    `neon`         -    Neon style\n
     **Modern**       -    `modern`       -    Modern style\n
     **Retro**        -    `retro`        -    Retro style\n
     **Compact**      -    `compact`      -    Compact (without bar) style\n
