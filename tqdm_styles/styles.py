@@ -3,7 +3,7 @@ Taken from TQDM community"""
 from tqdm import tqdm as _tqdm
 __all__ = ["STYLES", "tqdm_neon", "tqdm_modern", "tqdm_retro", "tqdm_compact", "tqdm_minimalistic"]
 
-def tqdm_neon(iterable, desc: str ="Task", colour: str | None = None,
+def tqdm_neon(iterable, desc: str = "Task", colour: str | None = None,
               gui: bool = False, tqdm=_tqdm, **kwargs):
     """Neon style"""
     return tqdm(
@@ -18,7 +18,7 @@ bar_format="{desc}: "
         **kwargs
     )
 
-def tqdm_modern(iterable, desc: str ="Task", colour: str | None = None,
+def tqdm_modern(iterable, desc: str = "Task", colour: str | None = None,
                 gui: bool = False, tqdm=_tqdm, **kwargs):
     """Modern style"""
     return tqdm(
@@ -32,7 +32,7 @@ bar_format="{desc}: "
         **kwargs
     )
 
-def tqdm_retro(iterable, desc: str ="Task", colour: str | None = None,
+def tqdm_retro(iterable, desc: str = "Task", colour: str | None = None,
                gui: bool = False, tqdm=_tqdm, **kwargs):
     """Retro style"""
     return tqdm(
@@ -46,7 +46,7 @@ bar_format="{desc} [{bar}] ({percentage:3.0f}%)",
         **kwargs
     )
 
-def tqdm_compact(iterable, desc: str ="Task", colour: str | None = None,
+def tqdm_compact(iterable, desc: str = "Task", colour: str | None = None,
                  gui: bool = False, tqdm=_tqdm, **kwargs):
     """Compact (without bar) style"""
     return tqdm(
@@ -59,7 +59,7 @@ bar_format="{desc}: "
         **kwargs
     )
 
-def tqdm_minimalistic(iterable, desc: str ="Task", colour: str | None = None,
+def tqdm_minimalistic(iterable, desc: str = "Task", colour: str | None = None,
                       gui: bool = False, tqdm=_tqdm, **kwargs):
     """Minimalistic (dot) style"""
     return tqdm(
