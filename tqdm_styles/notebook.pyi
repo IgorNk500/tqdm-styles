@@ -1,22 +1,4 @@
-"""Styles for IPython (`tqdm.notebook`) TQDM progress bar
-
-Styles
-----------
-
-**Neon**         -    `neon`         -   Neon style\n
-**Modern**       -    `modern`       -    Modern style\n
-**Retro**        -    `retro`        -    Retro style\n
-**Compact**      -    `compact`      -    Compact (without bar) style\n
-**Minimalistic** -    `minimalistic` -    Minimalistic (dot) style\n
-
-Links:
-----------
-
-+ **Homepage:** https://github.com/IgorNk500/tqdm-styles
-+ **Documentation:** https://github.com/IgorNk500/tqdm-styles/wiki
-+ **Repository:** https://github.com/IgorNk500/tqdm-styles
-+ **Issues:** https://github.com/IgorNk500/tqdm-styles/issues
-+ **Changelog:** https://github.com/IgorNk500/tqdm-styles/blob/main/CHANGELOG.md"""
+"""Styles for IPython (`tqdm.notebook`) TQDM progress bar"""
 from _typeshed import SupportsWrite
 from typing import TypeVar, Iterable, Mapping, overload
 
