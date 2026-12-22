@@ -9,4 +9,3 @@ pytest
 
 # Project building
 build
-setuptools
