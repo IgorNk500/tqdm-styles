@@ -33,7 +33,7 @@ jobs:
       run: |
         score=$(pylint --fail-under 0.0 . | sed -n 's/^Your code has been rated at \([-0-9.]*\)\/.*/\1/p')
         echo "Score: $score"
-        echo "score=$score" >>$(pylint --fail-under 0.0 .) $GITHUB_OUTPUT
+        echo "score=$score" >> $GITHUB_OUTPUT
 
     # Update Gist data for badge in README.md
     # GitHub Gist ID: 8968adb8b6d3e6f1759c69835be871b5
