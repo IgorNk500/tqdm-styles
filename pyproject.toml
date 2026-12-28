@@ -33,6 +33,13 @@
     Issues = "https://github.com/IgorNk500/tqdm-styles/issues"
     Changelog = "https://github.com/IgorNk500/tqdm-styles/blob/main/CHANGELOG.md"
 
+[tool.pylint.messages_control]
+    disable = [
+        "missing-module-docstring",
+        "missing-class-docstring",
+        "missing-function-docstring",
+    ]
+
 [tool.setuptools]
     include-package-data = true
 
