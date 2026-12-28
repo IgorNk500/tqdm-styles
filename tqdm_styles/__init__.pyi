@@ -173,7 +173,7 @@ def tqdm(iterable: Iterable[_T],
     unit_divisor  : float, optional
         [default: 1000], ignored unless `unit_scale` is True.
     write_bytes  : bool, optional
-        Whether to write bytes. If (default: False) will write unicode.
+        Whether to write bytes. If (default: False) will write Unicode.
     lock_args  : tuple, optional
         Passed to `refresh` for intermediate output
         (initialisation, iterating, and updating).
