@@ -41,7 +41,7 @@ class BuildTemplates(Command):
 
     def run(self):
         for module in MODULES:
-            print("build_templates: building for tqdm.{}".format(module["module"]), file=stderr)
+            print(f"build_templates: building for tqdm.{module['module']}", file=stderr)
             target_py  = os.path.join(ROOT_PACKAGE, module["module"] + ".py")
             target_pyi = os.path.join(ROOT_PACKAGE, module["module"] + ".pyi")
 
@@ -83,7 +83,7 @@ class ClearTemplates(Command):
 
     def run(self):
         for module in MODULES:
-            print("clear_templates: removing for tqdm.{}".format(module["module"]), file=stderr)
+            print(f"clear_templates: removing for tqdm.{module['module']}", file=stderr)
             target_py  = os.path.join(ROOT_PACKAGE, module["module"] + ".py")
             target_pyi = os.path.join(ROOT_PACKAGE, module["module"] + ".pyi")
 
