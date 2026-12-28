@@ -18,7 +18,7 @@ Links:
 + **Issues:** https://github.com/IgorNk500/tqdm-styles/issues
 + **Changelog:** https://github.com/IgorNk500/tqdm-styles/blob/main/CHANGELOG.md"""
 from _typeshed import SupportsWrite
-from typing import TypeVar, Iterable, Mapping, overload
+from typing import TypeVar, Iterable, Mapping, Literal, overload
 
 from importlib.metadata import version
 
@@ -26,6 +26,7 @@ from tqdm import tqdm as _tqdm
 
 from .styles import tqdm_neon, tqdm_modern, tqdm_retro, tqdm_compact, tqdm_minimalistic
 from .styles import STYLES
+STYLE_T = Literal["default", "neon", "modern", "retro", "compact", "minimalistic"]
 
 __version__ = version("tqdm-styles")
 __author__  = "IgorNk500"
@@ -68,7 +69,7 @@ def tqdm(iterable: Iterable[_T],
         colour: str | None = None,
         delay: float | None = 0,
         gui: bool = False,
-        style: str = "default",
+        style: STYLE_T = "default",
         **kwargs) -> _tqdm:
     """TQDM bar stylization. It is a function and returns TQDM object.
 
@@ -228,7 +229,7 @@ def trange(
     nrows: int | None = ...,
     colour: str | None = ...,
     delay: float | None = ...,
-    style: str = "default",
+    style: STYLE_T = "default",
 ) -> _tqdm[int]:
     """Shortcut for tqdm(range(*args), **kwargs).
     :returns : TQDM iterable object (`tqdm.tqdm`)"""
@@ -262,7 +263,7 @@ def trange(
     nrows: int | None = ...,
     colour: str | None = ...,
     delay: float | None = ...,
-    style: str = "default",
+    style: STYLE_T = "default",
 ) -> _tqdm[int]:
     """Shortcut for tqdm(range(*args), **kwargs).
     :returns : TQDM iterable object (`tqdm.tqdm`)
