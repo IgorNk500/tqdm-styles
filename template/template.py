@@ -1,6 +1,4 @@
-"""Styles for IPython (`tqdm.notebook`) TQDM progress bar
-Read more in `notebook.pyi`"""
-from tqdm.notebook import tqdm as _tqdm
+from tqdm.$tqdm_module import tqdm as _tqdm
 
 from .styles import tqdm_neon as _neon
 from .styles import tqdm_modern as _modern
@@ -39,15 +37,9 @@ def tqdm_minimalistic(iterable, desc: str = "Task", colour: str | None = None,
 
 
 def tqdm(*args, style: str = "default", **kwargs):
-    """See `notebook.pyi` for more info
-    :arg style: TQDM style (default, neon, modern, retro, compact, minimalistic).
-                Set `default` for use normal tqdm (`tqdm.tqdm`)
-    :returns TQDM iterable object"""
+    """See `$pyi` for more info"""
     return STYLES[style](*args, **kwargs, tqdm=_tqdm)
 
 def trange(*args, style: str = "default", **kwargs):
-    """See 'notebook.pyi` for more info
-    :arg style: TQDM style (default, neon, modern, retro, compact, minimalistic).
-                Set `default` for use normal tqdm (`tqdm.tqdm`)
-    :returns TQDM iterable object"""
+    """See `$pyi` for more info"""
     return STYLES[style](range(*args), **kwargs, tqdm=_tqdm)

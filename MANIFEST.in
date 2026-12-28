@@ -1,0 +1,2 @@
+include template/template.py
+include template/template.pyi

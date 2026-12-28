@@ -275,3 +275,10 @@ http-client.private.env.json
 
 # Github Copilot persisted session migrations, see: https://github.com/microsoft/copilot-intellij-feedback/issues/712#issuecomment-3322062215
 .idea/**/copilot.data.migration.*.xml
+
+
+########## Custom GitIgnore ##########
+tqdm_styles/*
+!tqdm_styles/__init__.py
+!tqdm_styles/__init__.pyi
+!tqdm_styles/styles.py

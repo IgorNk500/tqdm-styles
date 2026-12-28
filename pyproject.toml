@@ -33,6 +33,8 @@
     Issues = "https://github.com/IgorNk500/tqdm-styles/issues"
     Changelog = "https://github.com/IgorNk500/tqdm-styles/blob/main/CHANGELOG.md"
 
+[tool.setuptools]
+    include-package-data = true
 
 [tool.setuptools.dynamic]
     version = {attr = "tqdm_styles.__version__"}

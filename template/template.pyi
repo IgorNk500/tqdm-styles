@@ -1,11 +1,10 @@
-"""Styles for IPython (`tqdm.notebook`) TQDM progress bar"""
+"""Styles for $tqdm_name (`tqdm.$tqdm_module`) TQDM progress bar"""
 from _typeshed import SupportsWrite
-from typing import TypeVar, Iterable, Mapping, overload
+from typing import TypeVar, Iterable, Mapping, Literal, overload
 
-from tqdm.notebook import tqdm as _tqdm
+from tqdm.$tqdm_module import tqdm as _tqdm
 
-from .styles import tqdm_neon, tqdm_modern, tqdm_retro, tqdm_compact, tqdm_minimalistic
-from .styles import STYLES
+STYLE_T = Literal["default", "neon", "modern", "retro", "compact", "minimalistic"]
 
 __all__ = ["tqdm_neon",
            "tqdm_modern",
@@ -17,6 +16,157 @@ __all__ = ["tqdm_neon",
           ]
 
 _T = TypeVar("_T")
+
+# There are styles functions re-definition with notebook TQDM
+def tqdm_neon(iterable: Iterable[_T],
+              desc: str = "Task",
+              total: float | None = None,
+              leave: bool | None = True,
+              file: SupportsWrite[str] | None = None,
+              ncols: int | None = None,
+              mininterval: float = 0.1,
+              maxinterval: float = 10.0,
+              miniters: float | None = None,
+              ascii: bool | str | None = None,
+              disable: bool | None = False,
+              unit: str = "it",
+              unit_scale: bool | float = False,
+              dynamic_ncols: bool = False,
+              smoothing: float = 0.3,
+              bar_format: str | None = None,
+              initial: float = 0,
+              position: int | None = None,
+              postfix: Mapping[str, object] | str | None = None,
+              unit_divisor: float = 1000,
+              write_bytes: bool = False,
+              lock_args: tuple[bool | None, float | None] | tuple[bool | None] | None = None,
+              nrows: int | None = None,
+              colour: str | None = None,
+              delay: float | None = 0,
+              gui: bool = False,
+              **kwargs):
+    """Neon style for $tqdm_name"""
+    ...
+
+def tqdm_modern(iterable: Iterable[_T],
+               desc: str = "Task",
+               total: float | None = None,
+               leave: bool | None = True,
+               file: SupportsWrite[str] | None = None,
+               ncols: int | None = None,
+               mininterval: float = 0.1,
+               maxinterval: float = 10.0,
+               miniters: float | None = None,
+               ascii: bool | str | None = None,
+               disable: bool | None = False,
+               unit: str = "it",
+               unit_scale: bool | float = False,
+               dynamic_ncols: bool = False,
+               smoothing: float = 0.3,
+               bar_format: str | None = None,
+               initial: float = 0,
+               position: int | None = None,
+               postfix: Mapping[str, object] | str | None = None,
+               unit_divisor: float = 1000,
+               write_bytes: bool = False,
+               lock_args: tuple[bool | None, float | None] | tuple[bool | None] | None = None,
+               nrows: int | None = None,
+               colour: str | None = None,
+               delay: float | None = 0,
+               gui: bool = False,
+               **kwargs):
+    """Modern style for $tqdm_name"""
+    ...
+
+def tqdm_retro(iterable: Iterable[_T],
+               desc: str = "Task",
+               total: float | None = None,
+               leave: bool | None = True,
+               file: SupportsWrite[str] | None = None,
+               ncols: int | None = None,
+               mininterval: float = 0.1,
+               maxinterval: float = 10.0,
+               miniters: float | None = None,
+               ascii: bool | str | None = None,
+               disable: bool | None = False,
+               unit: str = "it",
+               unit_scale: bool | float = False,
+               dynamic_ncols: bool = False,
+               smoothing: float = 0.3,
+               bar_format: str | None = None,
+               initial: float = 0,
+               position: int | None = None,
+               postfix: Mapping[str, object] | str | None = None,
+               unit_divisor: float = 1000,
+               write_bytes: bool = False,
+               lock_args: tuple[bool | None, float | None] | tuple[bool | None] | None = None,
+               nrows: int | None = None,
+               colour: str | None = None,
+               delay: float | None = 0,
+               gui: bool = False,
+               **kwargs):
+    """Retro style for $tqdm_name"""
+    ...
+
+def tqdm_compact(iterable: Iterable[_T],
+                desc: str = "Task",
+                total: float | None = None,
+                leave: bool | None = True,
+                file: SupportsWrite[str] | None = None,
+                ncols: int | None = None,
+                mininterval: float = 0.1,
+                maxinterval: float = 10.0,
+                miniters: float | None = None,
+                ascii: bool | str | None = None,
+                disable: bool | None = False,
+                unit: str = "it",
+                unit_scale: bool | float = False,
+                dynamic_ncols: bool = False,
+                smoothing: float = 0.3,
+                bar_format: str | None = None,
+                initial: float = 0,
+                position: int | None = None,
+                postfix: Mapping[str, object] | str | None = None,
+                unit_divisor: float = 1000,
+                write_bytes: bool = False,
+                lock_args: tuple[bool | None, float | None] | tuple[bool | None] | None = None,
+                nrows: int | None = None,
+                colour: str | None = None,
+                delay: float | None = 0,
+                gui: bool = False,
+                **kwargs):
+    """Compact (without bar) style for $tqdm_name"""
+    ...
+
+def tqdm_minimalistic(iterable: Iterable[_T],
+                      desc: str = "Task",
+                      total: float | None = None,
+                      leave: bool | None = True,
+                      file: SupportsWrite[str] | None = None,
+                      ncols: int | None = None,
+                      mininterval: float = 0.1,
+                      maxinterval: float = 10.0,
+                      miniters: float | None = None,
+                      ascii: bool | str | None = None,
+                      disable: bool | None = False,
+                      unit: str = "it",
+                      unit_scale: bool | float = False,
+                      dynamic_ncols: bool = False,
+                      smoothing: float = 0.3,
+                      bar_format: str | None = None,
+                      initial: float = 0,
+                      position: int | None = None,
+                      postfix: Mapping[str, object] | str | None = None,
+                      unit_divisor: float = 1000,
+                      write_bytes: bool = False,
+                      lock_args: tuple[bool | None, float | None] | tuple[bool | None] | None = None,
+                      nrows: int | None = None,
+                      colour: str | None = None,
+                      delay: float | None = 0,
+                      gui: bool = False,
+                      **kwargs):
+    """Minimalistic (dot) style for $tqdm_name"""
+    ...
 
 def tqdm(iterable: Iterable[_T],
         desc: str | None = None,
@@ -44,7 +194,7 @@ def tqdm(iterable: Iterable[_T],
         colour: str | None = None,
         delay: float | None = 0,
         gui: bool = False,
-        style: str = "default",
+        style: STYLE_T = "default",
         **kwargs) -> _tqdm:
     """TQDM bar stylization. It is a function and returns TQDM object.
 
@@ -99,9 +249,9 @@ def tqdm(iterable: Iterable[_T],
         If > 0, will skip display of specified number of iterations.
         Tweak this and `mininterval` to get very efficient loops.
         If your progress is erratic with both fast and slow iterations
-        (network, skipping items, etc) you should set miniters=1.
+        (network, skipping items, etc.) you should set miniters=1.
     ascii  : bool or str, optional
-        If unspecified or False, use unicode (smooth blocks) to fill
+        If unspecified or False, use Unicode (smooth blocks) to fill
         the meter. The fallback is to use ASCII characters " 123456789#".
     disable  : bool, optional
         Whether to disable the entire progress bar wrapper
@@ -166,11 +316,11 @@ def tqdm(iterable: Iterable[_T],
         Use tqdm.gui.tqdm(...) instead. If set, will attempt to use
         matplotlib animations for a graphical output [default: False].
     style  : str, optional
-        TQDM style (default, neon, modern, retro, compact, minimalistic). Set `default` for use normal tqdm (`tqdm.tqdm`)
+        TQDM style (default, neon, modern, retro, compact, minimalistic). Set `default` for use normal tqdm (`tqdm.$tqdm_module.tqdm`)
 
     Returns
     -------
-    TQDM iterable object (`tqdm.notebook.tqdm`)
+    TQDM iterable object (`tqdm.$tqdm_module.tqdm`)
     """
     ...
 
@@ -204,10 +354,10 @@ def trange(
     nrows: int | None = ...,
     colour: str | None = ...,
     delay: float | None = ...,
-    style: str = "default",
+    style: STYLE_T = "default",
 ) -> _tqdm[int]:
     """Shortcut for tqdm(range(*args), **kwargs).
-    :returns : TQDM iterable object (`tqdm.notebook.tqdm`)"""
+    :returns : TQDM iterable object (`tqdm.$tqdm_module.tqdm`)"""
     ...
 
 @overload
@@ -238,9 +388,9 @@ def trange(
     nrows: int | None = ...,
     colour: str | None = ...,
     delay: float | None = ...,
-    style: str = "default",
+    style: STYLE_T = "default",
 ) -> _tqdm[int]:
     """Shortcut for tqdm(range(*args), **kwargs).
-    :returns : TQDM iterable object (`tqdm.notebook.tqdm`)
+    :returns : TQDM iterable object (`tqdm.$tqdm_module.tqdm`)
     """
     ...
