@@ -124,9 +124,9 @@ def tqdm(iterable: Iterable[_T],
         If > 0, will skip display of specified number of iterations.
         Tweak this and `mininterval` to get very efficient loops.
         If your progress is erratic with both fast and slow iterations
-        (network, skipping items, etc) you should set miniters=1.
+        (network, skipping items, etc.) you should set miniters=1.
     ascii  : bool or str, optional
-        If unspecified or False, use unicode (smooth blocks) to fill
+        If unspecified or False, use Unicode (smooth blocks) to fill
         the meter. The fallback is to use ASCII characters " 123456789#".
     disable  : bool, optional
         Whether to disable the entire progress bar wrapper
