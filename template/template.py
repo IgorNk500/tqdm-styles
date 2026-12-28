@@ -1,3 +1,4 @@
+"""Some progress bar presets (styles) for tqdm.$tqdm_module ($tqdm_name)"""
 from tqdm.$tqdm_module import tqdm as _tqdm
 
 from .styles import tqdm_neon as _neon
