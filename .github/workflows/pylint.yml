@@ -31,7 +31,10 @@ jobs:
     - name: Analysing the code with pylint
       id: pylint
       run: |
-        score=$(pylint --fail-under 9.0 . | sed -n 's/^Your code has been rated at \([-0-9.]*\)\/.*/\1/p')
+        lint=$(pylint --fail-under 9.0 .)
+        echo $lint
+
+        score=$($lint | sed -n 's/^Your code has been rated at \([-0-9.]*\)\/.*/\1/p')
         echo "Score: $score"
         echo "score=$score" >> $GITHUB_OUTPUT
 
