@@ -110,7 +110,7 @@ jobs:
 
       - name: Prepare changelog
         id: generate_changelog
-        uses: mikepenz/release-changelog-builder-action
+        uses: mikepenz/release-changelog-builder-action@v6.6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -126,7 +126,7 @@ jobs:
           fetch-depth: 0
 
       - name: Update CHANGELOG.md
-        uses: kiyoon/changelog-action
+        uses: kiyoon/changelog-action@v2.0.2
         with:
           new-version-tag-for-future: ${{ github.event.release.tag_name }}
           write-to-file: true
