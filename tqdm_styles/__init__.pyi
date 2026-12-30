@@ -28,15 +28,26 @@ from .styles import tqdm_neon, tqdm_modern, tqdm_retro, tqdm_compact, tqdm_minim
 from .styles import STYLES
 STYLE_T = Literal["default", "neon", "modern", "retro", "compact", "minimalistic"]
 
+from .defs import DEFAULT, NEON, MODERN, RETRO, COMPACT, MINIMALISTIC
+
 __version__ = version("tqdm-styles")
 __author__  = "IgorNk500"
 
 __all__ = ["STYLES",
+
+           "DEFAULT",
+           "NEON",
+           "MODERN",
+           "RETRO",
+           "COMPACT",
+           "MINIMALISTIC",
+
            "tqdm_neon",
            "tqdm_modern",
            "tqdm_retro",
            "tqdm_compact",
            "tqdm_minimalistic",
+
            "tqdm",
            "trange"
           ]

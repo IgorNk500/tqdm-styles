@@ -3,6 +3,8 @@
 from .styles import tqdm_neon, tqdm_modern, tqdm_retro, tqdm_compact, tqdm_minimalistic
 from .styles import STYLES
 
+from .defs import DEFAULT, NEON, MODERN, RETRO, COMPACT, MINIMALISTIC
+
 # Version definition
 # Used as dynamic version in pyproject.toml (see pyproject.toml in repository)
 __version__ = "1.0.2"

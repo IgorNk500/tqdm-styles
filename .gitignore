@@ -282,3 +282,4 @@ tqdm_styles/*
 !tqdm_styles/__init__.py
 !tqdm_styles/__init__.pyi
 !tqdm_styles/styles.py
+!tqdm_styles/defs.py
