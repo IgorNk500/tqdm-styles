@@ -19,9 +19,11 @@
 ## Table of contents
 1. [Installing](#installing)
 2. [Styles](#styles)
-3. [Usage](#usage)
-4. [Build](#build)
-5. [Workflows](#workflows)
+3. [Constants](#constants)
+4. [Usage](#usage)
+5. [Examples](#examples)
+6. [Build](#build)
+7. [Workflows](#workflows)
 
 ## Installing
 ```bash
@@ -29,25 +31,49 @@ python -m pip install -U tqdm tqdm-styles
 ```
 
 ## Styles
-| **Style name**   | Style ID in [`style` param](#or-use-one-function-with-style-parameter) | Description                 |
-|------------------|------------------------------------------------------------------------|-----------------------------|
-| **Neon**         | `neon`                                                                 | Neon style                  |
-| **Modern**       | `modern`                                                               | Modern style                |
-| **Retro**        | `retro`                                                                | Retro style                 |
-| **Compact**      | `compact`                                                              | Compact (without bar) style |
-| **Minimalistic** | `minimalistic`                                                         | Minimalistic (dot) style    |
+| **Style name**   | Style ID in [`style` param](#or-use-one-function-with-style-parameter) | [Constant variable](#constants) | Description                 |
+|------------------|------------------------------------------------------------------------|---------------------------------|-----------------------------|
+| **Neon**         | `neon`                                                                 | `NEON`                          | Neon style                  |
+| **Modern**       | `modern`                                                               | `MODERN`                        | Modern style                |
+| **Retro**        | `retro`                                                                | `RETRO`                         | Retro style                 |
+| **Compact**      | `compact`                                                              | `COMPACT`                       | Compact (without bar) style |
+| **Minimalistic** | `minimalistic`                                                         | `MINIMALISTIC`                  | Minimalistic (dot) style    |
+
+## Constants
+[tqdm_styles.defs](tqdm_styles/defs.py) (imported from [tqdm_styles.\_\_init\_\_](tqdm_styles/__init__.py)) consists all styles in constant variables *(defines)*
+### Example
+```python
+from tqdm_styles import trange, NEON
+for i in trange(9999999, style=NEON):
+    pass
+```
 
 ## Usage
-### You can call styles separately...:
+### You can call styles separately...
 ```python
 from tqdm_styles import tqdm_neon
 from tqdm_styles import tqdm_modern
 from tqdm_styles import tqdm_retro
 from tqdm_styles import tqdm_compact
 from tqdm_styles import tqdm_minimalistic
+
+for i in tqdm_neon(9999999):
+    pass
+
+for i in tqdm_modern(9999999):
+    pass
+
+for i in tqdm_retro(9999999):
+    pass
+
+for i in tqdm_compact(9999999):
+    pass
+
+for i in tqdm_minimalistic(9999999):
+    pass
 ```
 
-### ...Or use one function with `style` parameter:
+### ...Or use one function with `style` parameter
 ```python
 def tqdm(iterable: Iterable[_T],
         desc: str | None = None,
@@ -205,7 +231,141 @@ def tqdm(iterable: Iterable[_T],
     """
     ...
 ```
-*P.S.: DocString part and other arguments of the function are copied from `tqdm/std.py`*
+*P.S.: DocString part and other arguments of the function are copied from `tqdm/std.py` and `tqdm/std.pyi`*
+
+### For `tqdm(range())` you can use `trange`
+```python
+@overload
+def trange(
+    start: int,
+    stop: int,
+    step: int | None = ...,
+    *,
+    desc: str | None = ...,
+    total: float | None = ...,
+    leave: bool | None = ...,
+    file: SupportsWrite[str] | None = ...,
+    ncols: int | None = ...,
+    mininterval: float = ...,
+    maxinterval: float = ...,
+    miniters: float | None = ...,
+    ascii: bool | str | None = ...,
+    disable: bool | None = ...,
+    unit: str = ...,
+    unit_scale: bool | float = ...,
+    dynamic_ncols: bool = ...,
+    smoothing: float = ...,
+    bar_format: str | None = ...,
+    initial: float = ...,
+    position: int | None = ...,
+    postfix: Mapping[str, object] | str | None = ...,
+    unit_divisor: float = ...,
+    write_bytes: bool | None = ...,
+    lock_args: tuple[bool | None, float | None] | tuple[bool | None] | None = ...,
+    nrows: int | None = ...,
+    colour: str | None = ...,
+    delay: float | None = ...,
+    style: STYLE_T = "default",
+) -> _tqdm[int]:
+    """Shortcut for tqdm(range(*args), **kwargs).
+    :returns : TQDM iterable object (`tqdm.tqdm`)"""
+    ...
+
+@overload
+def trange(
+    stop: int,
+    *,
+    desc: str | None = ...,
+    total: float | None = ...,
+    leave: bool | None = ...,
+    file: SupportsWrite[str] | None = ...,
+    ncols: int | None = ...,
+    mininterval: float = ...,
+    maxinterval: float = ...,
+    miniters: float | None = ...,
+    ascii: bool | str | None = ...,
+    disable: bool | None = ...,
+    unit: str = ...,
+    unit_scale: bool | float = ...,
+    dynamic_ncols: bool = ...,
+    smoothing: float = ...,
+    bar_format: str | None = ...,
+    initial: float = ...,
+    position: int | None = ...,
+    postfix: Mapping[str, object] | str | None = ...,
+    unit_divisor: float = ...,
+    write_bytes: bool | None = ...,
+    lock_args: tuple[bool | None, float | None] | tuple[bool | None] | None = ...,
+    nrows: int | None = ...,
+    colour: str | None = ...,
+    delay: float | None = ...,
+    style: STYLE_T = "default",
+) -> _tqdm[int]:
+    """Shortcut for tqdm(range(*args), **kwargs).
+    :returns : TQDM iterable object (`tqdm.tqdm`)
+    """
+    ...
+```
+
+## Examples
+**There are some examples:**
+
+### Simple TQDM bar
+```python
+from tqdm_styles import tqdm
+
+for i in tqdm(range(99999)):
+    pass
+```
+
+### Trange
+```python
+from tqdm_styles import trange
+
+for i in trange(99999):
+    pass
+```
+
+### TQDM bar with neon style
+```python
+from tqdm_styles import tqdm
+
+for i in tqdm(range(99999), style="neon"):
+    pass
+```
+
+### Trange with neon style
+```python
+from tqdm_styles import trange
+
+for i in trange(99999, style="neon"):
+    pass
+```
+
+### TQDM bar with neon style via constant variable
+```python
+from tqdm_styles import tqdm, NEON
+
+for i in tqdm(range(99999), style=NEON):
+    pass
+```
+
+### Trange with neon style via constant variable
+```python
+from tqdm_styles import trange, NEON
+
+for i in trange(99999, style=NEON):
+    pass
+```
+
+### Simple modern timer
+```python
+from time import sleep
+from tqdm_styles import trange, MODERN
+
+for i in trange(10, style=MODERN):
+    sleep(1)
+```
 
 ## Build
 ### To build the package, run:
@@ -219,7 +379,7 @@ Don't forget to change the config in the `pyproject.toml` file before doing this
 ## Workflows
 **This project contains one workflow that:**
 + collects the wheel library,
-+ adds it to the release files,
++ adds it to the release files with customized body *(with changelog and hashes table + download links)*,
 + and uploads the release to PyPi.
 
 **Also, project contains pytest and pylint workflows**
