@@ -197,4 +197,4 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.event.release.tag_name }}
-          body: ${{ steps.assemble_body.outputs.body
+          body: ${{ steps.assemble_body.outputs.body }}
