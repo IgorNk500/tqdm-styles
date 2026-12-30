@@ -4,6 +4,7 @@
     <br/>
     <a href="https://github.com/IgorNk500/tqdm-styles/actions/workflows/release_build.yml"><img src="https://github.com/IgorNk500/tqdm-styles/actions/workflows/release_build.yml/badge.svg" alt="Package build"></a>
     <a href="https://github.com/IgorNk500/tqdm-styles/actions/workflows/pytest.yml"><img src="https://github.com/IgorNk500/tqdm-styles/actions/workflows/pytest.yml/badge.svg" alt="PyTest test"></a>
+    <br/>
     <a href="https://github.com/IgorNk500/tqdm-styles/actions/workflows/pylint.yml"><img src="https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/IgorNk500/8968adb8b6d3e6f1759c69835be871b5/raw/pylint.json" alt="PyLint lint"></a>
     <br/>
     <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/pypi/pyversions/tqdm-styles" alt="Supported Python versions"></a>
@@ -57,19 +58,19 @@ from tqdm_styles import tqdm_retro
 from tqdm_styles import tqdm_compact
 from tqdm_styles import tqdm_minimalistic
 
-for i in tqdm_neon(9999999):
+for i in tqdm_neon(range(9999999)):
     pass
 
-for i in tqdm_modern(9999999):
+for i in tqdm_modern(range(9999999)):
     pass
 
-for i in tqdm_retro(9999999):
+for i in tqdm_retro(range(9999999)):
     pass
 
-for i in tqdm_compact(9999999):
+for i in tqdm_compact(range(9999999)):
     pass
 
-for i in tqdm_minimalistic(9999999):
+for i in tqdm_minimalistic(range(9999999)):
     pass
 ```
 
@@ -318,7 +319,7 @@ for i in tqdm(range(99999)):
     pass
 ```
 
-### Trange
+### tqdm(range()) (trange) bar
 ```python
 from tqdm_styles import trange
 
@@ -334,7 +335,7 @@ for i in tqdm(range(99999), style="neon"):
     pass
 ```
 
-### Trange with neon style
+### tqdm(range()) (trange) bar with neon style
 ```python
 from tqdm_styles import trange
 
@@ -350,7 +351,7 @@ for i in tqdm(range(99999), style=NEON):
     pass
 ```
 
-### Trange with neon style via constant variable
+### tqdm(range()) (trange) bar with neon style via constant variable
 ```python
 from tqdm_styles import trange, NEON
 
