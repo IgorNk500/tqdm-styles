@@ -1,4 +1,4 @@
-"""Styles for $tqdm_name (`tqdm.$tqdm_module`) TQDM progress bar"""
+"""Some progress bar presets (styles) for tqdm.$tqdm_module ($tqdm_name)"""
 from _typeshed import SupportsWrite
 from typing import TypeVar, Iterable, Mapping, Literal, overload
 
