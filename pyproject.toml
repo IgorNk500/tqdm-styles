@@ -33,6 +33,11 @@
     Issues = "https://github.com/IgorNk500/tqdm-styles/issues"
     Changelog = "https://github.com/IgorNk500/tqdm-styles/blob/main/CHANGELOG.md"
 
+[tool.pylint.main]
+    ignore-paths = [
+        "^template/.*$"
+    ]
+
 [tool.pylint.messages_control]
     disable = [
         "missing-module-docstring",
