@@ -156,8 +156,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
         run: |
-          ORIGINAL_BODY=$(gh release view ${{ github.event.release.tag_name }} --json body --jq .body)
-          CHANGELOG=${{ needs.generate-changelog.outputs.changelog }}
+          ORIGINAL_BODY="$(gh release view ${{ github.event.release.tag_name }} --json body --jq .body)"
+          CHANGELOG="${{ needs.generate-changelog.outputs.changelog }}"
 
           HASHES_TABLE="| File | MD5 | SHA-1 | SHA-256 | SHA-512 |\n| ---- | --- | ----- | ------- | ------- |\n"
           for file in dist/*; do
