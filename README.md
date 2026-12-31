@@ -319,7 +319,7 @@ for i in tqdm(range(99999)):
     pass
 ```
 
-### tqdm(range()) (trange) bar
+### `tqdm(range())` *(trange)* bar
 ```python
 from tqdm_styles import trange
 
@@ -335,7 +335,7 @@ for i in tqdm(range(99999), style="neon"):
     pass
 ```
 
-### tqdm(range()) (trange) bar with neon style
+### `tqdm(range())` *(trange)* bar with neon style
 ```python
 from tqdm_styles import trange
 
@@ -351,7 +351,7 @@ for i in tqdm(range(99999), style=NEON):
     pass
 ```
 
-### tqdm(range()) (trange) bar with neon style via constant variable
+### `tqdm(range())` *(trange)* bar with neon style via constant variable
 ```python
 from tqdm_styles import trange, NEON
 
