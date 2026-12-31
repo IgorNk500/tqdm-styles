@@ -184,7 +184,11 @@ jobs:
           $CHANGELOG
 
           # Downloads
+          <details>
+          <summary>Checksums</summary>
+
           $HASHES_TABLE
+          </details>
           "
 
           echo "body<<EOF" >> $GITHUB_OUTPUT
