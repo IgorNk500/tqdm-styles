@@ -190,7 +190,7 @@ jobs:
           $CHANGELOG
 
           # Downloads
-          $HASHES_TABLE$(echo -e '\n')")
+          $HASHES_TABLE$(echo -e '\n')"
 
           if [ "$FC_LINK" != ""]; then
             BODY+=$(echo -e "\n---\n\n**Full Changelog:** [$PREV_TAG...${{ github.event.release.tag_name }}]($FC_LINK)\n")
