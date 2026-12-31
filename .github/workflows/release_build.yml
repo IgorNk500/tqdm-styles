@@ -175,7 +175,7 @@ jobs:
             fi
           done
 
-          PREV_TAG=$(git describe --tags --abbrev=0 "${{ github.event.release.tag_name }}^" 2>/dev/null || echo ""
+          PREV_TAG=$(git describe --tags --abbrev=0 "${{ github.event.release.tag_name }}^" 2>/dev/null || echo "")
           if [ "$PREV_TAG" != "" ]; then
             FC_LINK="https://github.com/${{ github.repository }}/compare/$PREV_TAG...${{ github.event.release.tag_name }}"
           else
