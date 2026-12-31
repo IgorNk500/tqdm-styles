@@ -203,9 +203,9 @@ jobs:
           echo "---" >> $GITHUB_OUTPUT
           echo "" >> $GITHUB_OUTPUT
           if [ "$PREV_TAG" != "" ]; then
-            echo "**Full Changelog:** \`[$PREV_TAG...${{ github.event.release.tag_name }}](https://github.com/${{ github.repository }}/compare/$PREV_TAG...${{ github.event.release.tag_name }})\`" >> $GITHUB_OUTPUT
+            echo "**Full Changelog:** [\`$PREV_TAG...${{ github.event.release.tag_name }}\`](https://github.com/${{ github.repository }}/compare/$PREV_TAG...${{ github.event.release.tag_name }})" >> $GITHUB_OUTPUT
           else
-            echo "**Full Changelog:** \`[${{ github.event.release.tag_name }}](https://github.com/${{ github.repository }}/commits/${{ github.event.release.tag_name }}\`" >> $GITHUB_OUTPUT
+            echo "**Full Changelog:** [\`${{ github.event.release.tag_name }}\`](https://github.com/${{ github.repository }}/commits/${{ github.event.release.tag_name }}" >> $GITHUB_OUTPUT
           fi
           echo "" >> $GITHUB_OUTPUT
 
