@@ -132,7 +132,6 @@ jobs:
         with:
           new-version-tag-for-future: ${{ github.event.release.tag_name }}
           write-to-file: true
-          changelog-file-path: CHANGELOG.md
 
   # Assemble body with changelog from generate-changelog and write to GitHub Releases
   finalize-release-body:
