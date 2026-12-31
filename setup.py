@@ -11,6 +11,42 @@ MODULES = [
     {   # tqdm.notebook
         "name":   "IPython",
         "module": "notebook"
+    },
+
+    {
+        # tqdm.auto
+        "name":   "Default/IPython (auto)",
+        "module": "auto"
+    },
+
+    {
+        # tqdm.autonotebook
+        "name":   "IPython (warning if not found)",
+        "module": "autonotebook"
+    },
+
+    {
+        # tqdm.asyncio
+        "name":   "Async",
+        "module": "asyncio"
+    },
+
+    {
+        # tqdm.gui
+        "name":   "Matplotlib GUI",
+        "module": "gui"
+    },
+
+    {
+        # tqdm.tk
+        "name":   "Tkinter GUI",
+        "module": "tk"
+    },
+
+    {
+        # tqdm.rich
+        "name":   "Rich",
+        "module": "rich"
     }
 ]
 
