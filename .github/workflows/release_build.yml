@@ -152,6 +152,9 @@ jobs:
 
       - name: Assemble release body
         id: assemble_body
+        env:
+          GH_TOKEN: ${{ github.token }}
+
         run: |
           ORIGINAL_BODY=$(gh release view ${{ github.event.release.tag_name }} --json body --jq .body)
           CHANGELOG=${{ needs.generate-changelog.outputs.changelog }}
