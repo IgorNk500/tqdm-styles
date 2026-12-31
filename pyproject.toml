@@ -3,7 +3,7 @@
     build-backend = "setuptools.build_meta"
 
 [project]
-    version = "2.0-alpha"
+    version = "2.0"
 
     name = "tqdm-styles"
     description = "Some progress bar presets (styles) for TQDM"
