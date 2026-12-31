@@ -160,7 +160,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
         run: |
-          ORIGINAL_BODY="$(gh release view ${{ github.event.release.tag_name }} --json body --jq .body)"
+          #ORIGINAL_BODY="$(gh release view ${{ github.event.release.tag_name }} --json body --jq .body)"
           CHANGELOG="${{ needs.generate-changelog.outputs.changelog }}"
 
           HASHES_TABLE="| File | MD5 | SHA-1 | SHA-256 | SHA-512 |
@@ -180,15 +180,7 @@ jobs:
             fi
           done
 
-          PREV_TAG=$(git describe --tags --abbrev=0 "${{ github.event.release.tag_name }}^" 2>/dev/null || echo "")
-          if [ "$PREV_TAG" != "" ]; then
-            FC_LINK="https://github.com/${{ github.repository }}/compare/$PREV_TAG...${{ github.event.release.tag_name }}"
-          else
-            FC_LINK=""
-          fi
-
-          BODY="$ORIGINAL_BODY
-
+          BODY="
           # Changelog
           $CHANGELOG
 
@@ -196,20 +188,21 @@ jobs:
           $HASHES_TABLE
           "
 
-          if [ "$FC_LINK" != ""]; then
-            BODY+="
-          ---
-
-          **Full Changelog:** [$PREV_TAG...${{ github.event.release.tag_name }}]($FC_LINK)
-          "
-          fi
-
           echo "body<<EOF" >> $GITHUB_OUTPUT
           echo "$BODY" >> $GITHUB_OUTPUT
+
+          PREV_TAG=$(git describe --tags --abbrev=0 "${{ github.event.release.tag_name }}^" 2>/dev/null || echo "")
+          if [ "$PREV_TAG" != "" ]; then
+            echo "" >> $GITHUB_OUTPUT
+            echo "$PREV_TAG" >> $GITHUB_OUTPUT
+          fi
+
           echo "EOF" >> $GITHUB_OUTPUT
 
       - name: Upload release body
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.1.1
         with:
           tag_name: ${{ github.event.release.tag_name }}
           body: ${{ steps.assemble_body.outputs.body }}
+          append_body: true
+
