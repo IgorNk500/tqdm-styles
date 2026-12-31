@@ -111,6 +111,8 @@ jobs:
       - name: Prepare changelog
         id: generate_changelog
         uses: mikepenz/release-changelog-builder-action@v6.6
+        with:
+          mode: "COMMIT"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
