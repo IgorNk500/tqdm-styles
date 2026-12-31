@@ -134,9 +134,12 @@ jobs:
           write-to-file: true
 
       - name: Update CHANGELOG.md
-        uses: stefanzweifel/git-auto-commit-action@v7.3.1
-        with:
-          commit_message: "chore: update changelog in CHANGELOG.md"
+        run: |
+          git config user.name "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+          git add CHANGELOG.md
+          git diff --cached --quiet || git commit -m "chore: update changelog in CHANGELOG.md [skip ci]"
+          git push
 
   # Assemble body with changelog from generate-changelog and write to GitHub Releases
   finalize-release-body:
