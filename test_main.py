@@ -6,10 +6,12 @@ from tqdm_styles import tqdm, trange
 from tqdm_styles import DEFAULT, NEON, MODERN, RETRO, COMPACT, MINIMALISTIC
 
 
+# Default style
 def test_tqdm_is_tqdm():
     assert isinstance(tqdm(range(1)), _tqdm)
     assert isinstance(tqdm(["a", "b", "c"]), _tqdm)
 
+# Custom styles
 def test_tqdm_neon_is_tqdm():
     assert isinstance(tqdm(range(1), style=NEON), _tqdm)
     assert isinstance(tqdm(["a", "b", "c"], style=NEON), _tqdm)
@@ -31,9 +33,11 @@ def test_tqdm_minimalistic_is_tqdm():
     assert isinstance(tqdm(["a", "b", "c"], style=MINIMALISTIC), _tqdm)
 
 
+# Default style
 def test_trange_is_tqdm():
     assert isinstance(trange(1), _tqdm)
 
+# Custom styles
 def test_trange_neon_is_tqdm():
     assert isinstance(trange(1, style=NEON), _tqdm)
 
