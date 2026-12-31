@@ -38,8 +38,14 @@ def tqdm_minimalistic(iterable, desc: str = "Task", colour: str | None = None,
 
 def tqdm(*args, style: str = "default", **kwargs):
     """See `$pyi` for more info"""
+    if style == "default":
+        return _tqdm(*args, **kwargs)
+
     return STYLES[style](*args, **kwargs, tqdm=_tqdm)
 
 def trange(*args, style: str = "default", **kwargs):
     """See `$pyi` for more info"""
+    if style == "default":
+        return _tqdm(*args, **kwargs)
+
     return STYLES[style](range(*args), **kwargs, tqdm=_tqdm)
