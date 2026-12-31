@@ -125,6 +125,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.release.target_commitish }}
           fetch-depth: 0
 
       - name: Generate CHANGELOG.md
