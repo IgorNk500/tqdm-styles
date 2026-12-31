@@ -175,7 +175,7 @@ jobs:
               LINK="https://github.com/${{ github.repository }}/releases/download/${{ github.event.release.tag_name }}/$FILENAME"
 
               HASHES_TABLE+="
-            | [\`$FILENAME\`]($LINK) | \`$MD5\` | \`$SHA1\` | \`$SHA256\` | \`$SHA512\` |"
+          | [\`$FILENAME\`]($LINK) | \`$MD5\` | \`$SHA1\` | \`$SHA256\` | \`$SHA512\` |"
             fi
           done
 
