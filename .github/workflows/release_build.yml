@@ -163,7 +163,9 @@ jobs:
           ORIGINAL_BODY="$(gh release view ${{ github.event.release.tag_name }} --json body --jq .body)"
           CHANGELOG="${{ needs.generate-changelog.outputs.changelog }}"
 
-          HASHES_TABLE=$(echo -e "| File | MD5 | SHA-1 | SHA-256 | SHA-512 |\n| ---- | --- | ----- | ------- | ------- |\n")
+          HASHES_TABLE="| File | MD5 | SHA-1 | SHA-256 | SHA-512 |
+          | ---- | --- | ----- | ------- | ------- |
+          "
           for file in dist/*; do
             if [ -f "$file" ]; then
               MD5=$(md5sum "$file" | cut -d' ' -f1)
@@ -173,7 +175,8 @@ jobs:
               FILENAME=$(basename "$file")
               LINK="https://github.com/${{ github.repository }}/releases/download/${{ github.event.release.tag_name }}/$FILENAME"
 
-              HASHES_TABLE+=$(echo -e "| **[\`$FILENAME\`]($LINK)** | \`$MD5\` | \`$SHA1\` | \`$SHA256\` | \`$SHA512\` |\n")
+              HASHES_TABLE+="| **[\`$FILENAME\`]($LINK)** | \`$MD5\` | \`$SHA1\` | \`$SHA256\` | \`$SHA512\` |
+              "
             fi
           done
 
@@ -190,10 +193,15 @@ jobs:
           $CHANGELOG
 
           # Downloads
-          $HASHES_TABLE$(echo -e '\n')"
+          $HASHES_TABLE
+          "
 
           if [ "$FC_LINK" != ""]; then
-            BODY+=$(echo -e "\n---\n\n**Full Changelog:** [$PREV_TAG...${{ github.event.release.tag_name }}]($FC_LINK)\n")
+            BODY+="
+          ---
+
+          **Full Changelog:** [$PREV_TAG...${{ github.event.release.tag_name }}]($FC_LINK)
+          "
           fi
 
           echo "body<<EOF" >> $GITHUB_OUTPUT
