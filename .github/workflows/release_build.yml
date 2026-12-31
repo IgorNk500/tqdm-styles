@@ -127,11 +127,16 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Update CHANGELOG.md
+      - name: Generate CHANGELOG.md
         uses: kiyoon/changelog-action@v2.0.2
         with:
           new-version-tag-for-future: ${{ github.event.release.tag_name }}
           write-to-file: true
+
+      - name: Update CHANGELOG.md
+        uses: stefanzweifel/git-auto-commit-action@v7.3.1
+        with:
+          commit_message: "chore: update changelog in CHANGELOG.md"
 
   # Assemble body with changelog from generate-changelog and write to GitHub Releases
   finalize-release-body:
