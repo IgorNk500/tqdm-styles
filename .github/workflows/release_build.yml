@@ -144,7 +144,10 @@ jobs:
       - generate-changelog
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Retrieve release distributions
         uses: actions/download-artifact@v4
@@ -161,7 +164,7 @@ jobs:
           ORIGINAL_BODY="$(gh release view ${{ github.event.release.tag_name }} --json body --jq .body)"
           CHANGELOG="${{ needs.generate-changelog.outputs.changelog }}"
 
-          HASHES_TABLE="| File | MD5 | SHA-1 | SHA-256 | SHA-512 |\n| ---- | --- | ----- | ------- | ------- |\n"
+          HASHES_TABLE="| File | MD5 | SHA-1 | SHA-256 | SHA-512 |$'\n'| ---- | --- | ----- | ------- | ------- |$'\n'"
           for file in dist/*; do
             if [ -f "$file" ]; then
               MD5=$(md5sum "$file" | cut -d' ' -f1)
@@ -171,7 +174,7 @@ jobs:
               FILENAME=$(basename "$file")
               LINK="https://github.com/${{ github.repository }}/releases/download/${{ github.event.release.tag_name }}/$FILENAME"
 
-              HASHES_TABLE+="| **[\`$FILENAME\`]($LINK)** | \`$MD5\` | \`$SHA1\` | \`$SHA256\` | \`$SHA512\` |\n"
+              HASHES_TABLE+="| **[\`$FILENAME\`]($LINK)** | \`$MD5\` | \`$SHA1\` | \`$SHA256\` | \`$SHA512\` |$'\n'"
             fi
           done
 
@@ -188,10 +191,10 @@ jobs:
           $CHANGELOG
 
           # Downloads
-          $HASHES_TABLE\n"
+          $HASHES_TABLE$'\n'"
 
           if [ "$FC_LINK" != ""]; then
-            BODY+="\n---\n\n**Full Changelog:** [$PREV_TAG...${{ github.event.release.tag_name }}]($FC_LINK)\n"
+            BODY+="$'\n'---$'\n'$'\n'**Full Changelog:** [$PREV_TAG...${{ github.event.release.tag_name }}]($FC_LINK)$'\n'"
           fi
 
           echo "body<<EOF" >> $GITHUB_OUTPUT
