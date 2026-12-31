@@ -3,7 +3,7 @@
     build-backend = "setuptools.build_meta"
 
 [project]
-    dynamic = ["version"]
+    version = "2.0"
 
     name = "tqdm-styles"
     description = "Some progress bar presets (styles) for TQDM"
@@ -47,6 +47,3 @@
 
 [tool.setuptools]
     include-package-data = true
-
-[tool.setuptools.dynamic]
-    version = {attr = "tqdm_styles.__version__"}
