@@ -164,8 +164,7 @@ jobs:
           CHANGELOG="${{ needs.generate-changelog.outputs.changelog }}"
 
           HASHES_TABLE="| File | MD5 | SHA-1 | SHA-256 | SHA-512 |
-          | ---- | --- | ----- | ------- | ------- |
-          "
+          |------|-----|-------|---------|---------|"
           for file in dist/*; do
             if [ -f "$file" ]; then
               MD5=$(md5sum "$file" | cut -d' ' -f1)
@@ -175,8 +174,7 @@ jobs:
               FILENAME=$(basename "$file")
               LINK="https://github.com/${{ github.repository }}/releases/download/${{ github.event.release.tag_name }}/$FILENAME"
 
-              HASHES_TABLE+="| **[\`$FILENAME\`]($LINK)** | \`$MD5\` | \`$SHA1\` | \`$SHA256\` | \`$SHA512\` |
-              "
+              HASHES_TABLE+="| [\`$FILENAME\`]($LINK) | \`$MD5\` | \`$SHA1\` | \`$SHA256\` | \`$SHA512\` |"
             fi
           done
 
